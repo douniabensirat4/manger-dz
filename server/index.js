@@ -94,7 +94,7 @@ async function handleRequest(req, res) {
   const path = url.pathname;
 
   if (req.method === "OPTIONS") return sendJson(res, 200, { ok: true });
-  if (req.method === "GET" && path === "/health") {
+  if ((req.method === "GET" || req.method === "HEAD") && path === "/health") {
     return sendJson(res, 200, {
       ok: true,
       backend: isSupabaseEnabled ? "supabase" : "memory",
